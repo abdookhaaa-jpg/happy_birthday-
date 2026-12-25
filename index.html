@@ -1,67 +1,128 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffe8f1">
-<title>A Little Birthday Surprise ♡</title>
+<meta name="theme-color" content="#f8edf0">
+<title>هدية صغيرة لكِ ♡</title>
 <style>
-:root{--pink:#e98eaf;--deep:#a84470;--ink:#71465a;--pale:#fff7fa}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;overflow-x:hidden;
-font-family:Georgia,serif;color:var(--ink);background:linear-gradient(135deg,#fff4f8,#fbd9e6 55%,#fcecf2)}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:radial-gradient(#fff 2px,transparent 2.5px);background-size:42px 42px}
-.card{position:relative;width:min(100%,590px);padding:clamp(26px,6vw,48px);text-align:center;border:1px solid #fff;border-radius:30px;background:#fffafdeF;box-shadow:0 24px 70px #a8447020;overflow:hidden}
-.top{font-size:22px;letter-spacing:10px;color:#d77fa0}.tag{font:600 10px Arial;letter-spacing:3px;text-transform:uppercase;color:#bd6d8c;margin-top:18px}
-h1{font-size:clamp(38px,9vw,58px);line-height:1.05;color:var(--deep);margin:16px 0}
-.sub{font:15px/1.8 Arial,sans-serif;color:#916779;max-width:420px;margin:0 auto}
-button{border:0;border-radius:30px;padding:14px 23px;margin:20px 6px 0;background:linear-gradient(110deg,#eea1bc,#ce6d97);color:white;font:600 14px Arial;cursor:pointer;box-shadow:0 8px 22px #c85d8c35;transition:transform .2s}
-button:hover{transform:translateY(-2px)}button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
-.message{display:none;text-align:left;margin-top:24px;padding:22px;border-radius:20px;background:#fff0f6;border:1px dashed #e5a2bb;font:15px/1.85 Arial,sans-serif;animation:up .45s ease}
-.message.show{display:block}.message h2{text-align:center;color:var(--deep);font: bold 25px Georgia;margin:0 0 12px}
-.sign{text-align:right;color:var(--deep);font-weight:bold}
-.gift{display:none;margin:24px auto 0;width:110px;height:100px;position:relative;cursor:pointer}
-.gift.show{display:block}.box{position:absolute;bottom:0;left:10px;width:90px;height:65px;border-radius:7px;background:#e98eaf}
-.lid{position:absolute;top:20px;left:4px;width:102px;height:20px;border-radius:5px;background:#d8759b;transition:transform .5s}
-.ribbon{position:absolute;left:47px;bottom:0;width:16px;height:65px;background:#fff0f6}
-.bow{position:absolute;top:2px;left:38px;width:35px;height:22px;border:6px solid #d8759b;border-radius:50% 50% 0 50%;transform:rotate(15deg)}
-.gift.open .lid{transform:translateY(-28px) rotate(-12deg)}
-.gift-note{display:none;font:14px/1.7 Arial;color:#9d5475;margin:12px auto 0}.gift-note.show{display:block}
-.footer{font:11px Arial;color:#b17c93;margin-top:26px}
-.float{position:fixed;bottom:-30px;color:#d77fa0;opacity:.55;animation:float 9s linear infinite;pointer-events:none}
-@keyframes float{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
-@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@500;600;700&display=swap');
+  :root{
+    --paper:#fffaf8; --rose:#a65d75; --rose2:#c98298; --ink:#66515a;
+    --muted:#9b7c86; --line:#dfb9c5; --gold:#b99a68;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; padding:28px 15px 36px;
+    display:flex; justify-content:center; align-items:center;
+    color:var(--ink);
+    background:
+      radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.9),transparent 34%),
+      radial-gradient(ellipse at 90% 82%,rgba(255,255,255,.8),transparent 35%),
+      #f5e4e9;
+    font-family:"Amiri", Georgia, serif;
+  }
+  .page{
+    position:relative; width:min(100%,680px); min-height:760px;
+    padding:42px clamp(22px,6vw,58px) 34px; overflow:hidden;
+    background:linear-gradient(145deg,#fffdfb,#fff7f7 65%,#fffaf7);
+    border:1px solid rgba(185,154,104,.48);
+    border-radius:8px 8px 34px 34px;
+    box-shadow:0 22px 65px rgba(119,68,85,.14), inset 0 0 0 7px rgba(255,255,255,.72);
+    text-align:center;
+  }
+  .page:before,.page:after{content:"";position:absolute;pointer-events:none;inset:15px;border:1px solid rgba(185,154,104,.38);border-radius:5px 5px 27px 27px}
+  .page:after{inset:22px;border-color:rgba(223,185,197,.5)}
+  .corner{position:absolute;z-index:1;color:var(--gold);font-size:25px;opacity:.8}
+  .tl{top:25px;left:28px}.tr{top:25px;right:28px}.bl{bottom:24px;left:28px}.br{bottom:24px;right:28px}
+  .content{position:relative;z-index:2}
+  .eyebrow{font-family:Georgia,serif;letter-spacing:4px;font-size:11px;color:#a87988;margin:0 0 15px;direction:ltr}
+  h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(38px,8vw,58px);line-height:1.15;color:#98516c;margin:0 0 8px;direction:ltr}
+  .cake{font-size:43px;margin:2px 0 14px}
+  .intro{font-size:clamp(19px,3.6vw,23px);line-height:1.9;margin:0 auto 25px;max-width:520px;color:#806671}
+  .ornament{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin:22px auto}
+  .ornament:before,.ornament:after{content:"";height:1px;width:75px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .ornament:after{transform:scaleX(-1)}
+  .wish{
+    text-align:right; margin:0 auto 28px; max-width:540px; padding:25px clamp(20px,5vw,38px);
+    border:1px solid var(--line); outline:1px solid rgba(223,185,197,.35); outline-offset:5px;
+    border-radius:5px 28px 5px 28px; background:rgba(255,242,245,.72);
+    box-shadow:0 9px 25px rgba(151,91,112,.06);
+  }
+  .wish h2{font-size:clamp(27px,5vw,35px);color:#99556e;text-align:center;margin:0 0 14px;font-weight:700}
+  .wish p{font-size:21px;line-height:1.9;margin:0 0 13px}
+  .wish .sign{color:#99556e;text-align:left;font-weight:bold;margin:14px 0 0}
+  .btn{
+    border:1px solid rgba(255,255,255,.8); cursor:pointer; border-radius:40px;
+    padding:14px 28px; color:white; font:700 17px "Amiri",serif;
+    background:linear-gradient(120deg,#bd7890,#a85e7a); box-shadow:0 9px 22px rgba(168,94,122,.2);
+    transition:transform .2s,box-shadow .2s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(168,94,122,.28)}
+  .hint{font-size:17px;color:#987080;margin:8px 0 4px}
+  .arrow{display:block;font-size:32px;line-height:1;color:#b36f87;animation:bob 1.3s infinite;margin:4px auto 9px}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+  .footer{font-size:16px;color:#a1848d;margin:25px 0 0}
+  .hidden{display:none!important}
+  .second{
+    min-height:640px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    direction:ltr;padding:20px 5px;
+  }
+  .book{font-size:76px;margin:10px 0 22px;filter:drop-shadow(0 8px 9px rgba(139,83,103,.12))}
+  .second h2{font:600 clamp(32px,7vw,47px)/1.25 "Playfair Display",Georgia,serif;color:#98516c;margin:0 0 22px}
+  .second p{font:clamp(21px,4.5vw,27px)/1.8 "Playfair Display",Georgia,serif;color:#765d67;max-width:470px;margin:0 auto}
+  .small-line{font:italic 15px Georgia,serif;color:#ad8995;margin-top:28px}
+  .back{margin-top:35px;font-size:15px;padding:10px 22px}
+  @media(max-width:480px){.page{min-height:0;padding-top:38px;padding-bottom:30px}.wish p{font-size:19px}.intro{font-size:19px}.page:before{inset:11px}.page:after{inset:17px}}
+  @media(prefers-reduced-motion:reduce){.arrow{animation:none}.btn{transition:none}}
 </style>
 </head>
 <body>
-<main class="card">
- <div class="top" aria-hidden="true">✦ ♡ ✦</div>
- <div class="tag">A little surprise made just for you</div>
- <h1>Happy Birthday! 🎂</h1>
- <p class="sub">Today is all about celebrating you. I hope your day is filled with laughter, lovely surprises, and little moments that make you smile.</p>
- <button id="open" type="button" aria-expanded="false">Open your birthday message ♡</button>
- <section class="message" id="message" aria-live="polite">
-  <h2>A wish for you 🌷</h2>
-  <p>Happy birthday! I hope this new chapter brings you happiness, success, good health, and many beautiful memories.</p>
-  <p>Keep being your kind and wonderful self. Enjoy your special day, laugh a little louder, take lots of pictures, and never forget how much good you deserve.</p>
-  <p>Wishing you an amazing year ahead! ✨</p>
-  <p class="sign">— From your friend ♡</p>
- </section>
- <button id="giftButton" type="button" style="display:none">There's one more surprise 🎁</button>
- <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open the gift">
-  <div class="bow"></div><div class="lid"></div><div class="box"></div><div class="ribbon"></div>
- </div>
- <p class="gift-note" id="giftNote">Surprise! 🎀 May your year be as lovely and bright as this little moment. Keep smiling!</p>
- <div class="footer">Made with care, just for your birthday ♡</div>
+<main class="page">
+  <span class="corner tl">❧</span><span class="corner tr">❧</span>
+  <span class="corner bl">✧</span><span class="corner br">✧</span>
+  <section class="content" id="firstPage">
+    <p class="eyebrow">A LITTLE SURPRISE MADE JUST FOR YOU</p>
+    <h1>عيد ميلاد سعيد</h1>
+    <div class="cake" aria-hidden="true">🎂</div>
+    <p class="intro">اليوم يومكِ، وأتمنى أن يكون مليئًا بالفرح والضحكات والمفاجآت الجميلة، وأن تجدي فيه لحظات صغيرة تبقى ذكرى لطيفة في قلبكِ.</p>
+    <div class="ornament">❦</div>
+    <article class="wish">
+      <h2>أمنية لكِ <span aria-hidden="true">🌷</span></h2>
+      <p>كل عام وأنتِ بخير. أتمنى أن تحمل لكِ سنتكِ الجديدة سعادةً ونجاحًا وصحةً وأيامًا أجمل مما تتمنين.</p>
+      <p>ابقَي كما أنتِ، بروحكِ اللطيفة وتفاصيلكِ الجميلة. استمتعي بيومكِ، واصنعي ذكريات تستحق أن تُحفظ.</p>
+      <p>أتمنى لكِ عامًا رائعًا مليئًا بالأشياء التي تُسعد قلبكِ. ✨</p>
+      <p class="sign">— من صديقكِ ♡</p>
+    </article>
+    <div class="hint">وهناك مفاجأة أخيرة بانتظاركِ...</div>
+    <span class="arrow" aria-hidden="true">↓</span>
+    <button class="btn" id="surpriseBtn" type="button">افتحي الهدية الثانية 🎁</button>
+    <p class="footer">صُنعت بعناية، خصيصًا ليومكِ ♡</p>
+  </section>
+
+  <section class="content second hidden" id="secondPage" aria-live="polite">
+    <p class="eyebrow">A LITTLE THOUGHT, JUST FOR YOU</p>
+    <div class="book" aria-hidden="true">📖</div>
+    <h2>A wish between the pages</h2>
+    <p>I wish I could give you a book, if only distance didn't separate us.</p>
+    <div class="ornament">❦</div>
+    <p class="small-line">Some gifts are words, sent across the miles.</p>
+    <button class="btn back" id="backBtn" type="button">Back to your birthday page</button>
+  </section>
 </main>
 <script>
-const openBtn=document.getElementById('open'),message=document.getElementById('message');
-const giftBtn=document.getElementById('giftButton'),gift=document.getElementById('gift'),note=document.getElementById('giftNote');
-openBtn.addEventListener('click',()=>{message.classList.add('show');openBtn.setAttribute('aria-expanded','true');giftBtn.style.display='inline-block';openBtn.disabled=true;openBtn.textContent='A little message for you ♡'});
-giftBtn.addEventListener('click',()=>{gift.classList.add('show');gift.scrollIntoView({behavior:'smooth',block:'nearest'});giftBtn.style.display='none'});
-function openGift(){gift.classList.toggle('open');note.classList.toggle('show')}
-gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
-for(let i=0;i<12;i++){const s=document.createElement('span');s.className='float';s.textContent=i%2?'♡':'✦';s.style.left=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*9)+'s';s.style.fontSize=(14+Math.random()*16)+'px';document.body.appendChild(s)}
+  const firstPage = document.getElementById('firstPage');
+  const secondPage = document.getElementById('secondPage');
+  document.getElementById('surpriseBtn').addEventListener('click', () => {
+    firstPage.classList.add('hidden');
+    secondPage.classList.remove('hidden');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  document.getElementById('backBtn').addEventListener('click', () => {
+    secondPage.classList.add('hidden');
+    firstPage.classList.remove('hidden');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
 </script>
-</body></html>
+</body>
+</html>
