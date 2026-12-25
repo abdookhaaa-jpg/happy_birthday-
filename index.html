@@ -8,8 +8,8 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@500;600;700&display=swap');
   :root{
-    --paper:#fffaf8; --rose:#a65d75; --rose2:#c98298; --ink:#66515a;
-    --muted:#9b7c86; --line:#dfb9c5; --gold:#b99a68;
+    --paper:#f7f8f6; --rose:#405d78; --rose2:#718da5; --ink:#465563;
+    --muted:#71808b; --line:#b7c8d5; --gold:#aa956e;
   }
   *{box-sizing:border-box}
   body{
@@ -18,26 +18,32 @@
     color:var(--ink);
     background:
       radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.9),transparent 34%),
-      radial-gradient(ellipse at 90% 82%,rgba(255,255,255,.8),transparent 35%),
-      #f5e4e9;
+      radial-gradient(ellipse at 90% 82%,rgba(185,205,220,.42),transparent 35%),
+      #dce7ee;
     font-family:"Amiri", Georgia, serif;
   }
   .page{
     position:relative; width:min(100%,680px); min-height:760px;
     padding:42px clamp(22px,6vw,58px) 34px; overflow:hidden;
-    background:linear-gradient(145deg,#fffdfb,#fff7f7 65%,#fffaf7);
-    border:1px solid rgba(185,154,104,.48);
-    border-radius:8px 8px 34px 34px;
-    box-shadow:0 22px 65px rgba(119,68,85,.14), inset 0 0 0 7px rgba(255,255,255,.72);
+    background:
+      linear-gradient(rgba(250,251,249,.96),rgba(244,248,250,.97)),
+      repeating-linear-gradient(45deg,transparent 0 8px,rgba(89,122,151,.035) 8px 9px);
+    border:1px solid rgba(170,149,110,.62);
+    border-radius:4px 4px 22px 22px;
+    box-shadow:0 22px 65px rgba(55,78,98,.16), inset 0 0 0 7px rgba(255,255,255,.72);
     text-align:center;
   }
-  .page:before,.page:after{content:"";position:absolute;pointer-events:none;inset:15px;border:1px solid rgba(185,154,104,.38);border-radius:5px 5px 27px 27px}
-  .page:after{inset:22px;border-color:rgba(223,185,197,.5)}
+  .page:before,.page:after{content:"";position:absolute;pointer-events:none;inset:15px;border:1px solid rgba(170,149,110,.48);border-radius:3px 3px 18px 18px}
+  .page:after{inset:22px;border-color:rgba(64,93,120,.18)}
   .corner{position:absolute;z-index:1;color:var(--gold);font-size:25px;opacity:.8}
+  .london-mark{font:italic 13px Georgia,serif;letter-spacing:2px;color:#71869a;direction:ltr;margin:0 0 22px}
+  .cafe-note{font:italic 15px Georgia,serif;color:#71869a;direction:ltr;margin:15px 0 0}
+  .building-line{font-size:24px;letter-spacing:5px;color:#9b835a;margin:0 0 13px}
+
   .tl{top:25px;left:28px}.tr{top:25px;right:28px}.bl{bottom:24px;left:28px}.br{bottom:24px;right:28px}
   .content{position:relative;z-index:2}
   .eyebrow{font-family:Georgia,serif;letter-spacing:4px;font-size:11px;color:#a87988;margin:0 0 15px;direction:ltr}
-  h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(38px,8vw,58px);line-height:1.15;color:#98516c;margin:0 0 8px;direction:ltr}
+  h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(38px,8vw,58px);line-height:1.15;color:#405d78;margin:0 0 8px;direction:ltr}
   .cake{font-size:43px;margin:2px 0 14px}
   .intro{font-size:clamp(19px,3.6vw,23px);line-height:1.9;margin:0 auto 25px;max-width:520px;color:#806671}
   .ornament{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin:22px auto}
@@ -46,32 +52,32 @@
   .wish{
     text-align:right; margin:0 auto 28px; max-width:540px; padding:25px clamp(20px,5vw,38px);
     border:1px solid var(--line); outline:1px solid rgba(223,185,197,.35); outline-offset:5px;
-    border-radius:5px 28px 5px 28px; background:rgba(255,242,245,.72);
+    border-radius:5px 28px 5px 28px; background:rgba(231,239,245,.78);
     box-shadow:0 9px 25px rgba(151,91,112,.06);
   }
-  .wish h2{font-size:clamp(27px,5vw,35px);color:#99556e;text-align:center;margin:0 0 14px;font-weight:700}
+  .wish h2{font-size:clamp(27px,5vw,35px);color:#405d78;text-align:center;margin:0 0 14px;font-weight:700}
   .wish p{font-size:21px;line-height:1.9;margin:0 0 13px}
-  .wish .sign{color:#99556e;text-align:left;font-weight:bold;margin:14px 0 0}
+  .wish .sign{color:#405d78;text-align:left;font-weight:bold;margin:14px 0 0}
   .btn{
     border:1px solid rgba(255,255,255,.8); cursor:pointer; border-radius:40px;
     padding:14px 28px; color:white; font:700 17px "Amiri",serif;
-    background:linear-gradient(120deg,#bd7890,#a85e7a); box-shadow:0 9px 22px rgba(168,94,122,.2);
+    background:linear-gradient(120deg,#7898b2,#496985); box-shadow:0 9px 22px rgba(73,105,133,.22);
     transition:transform .2s,box-shadow .2s;
   }
-  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(168,94,122,.28)}
-  .hint{font-size:17px;color:#987080;margin:8px 0 4px}
-  .arrow{display:block;font-size:32px;line-height:1;color:#b36f87;animation:bob 1.3s infinite;margin:4px auto 9px}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(73,105,133,.3)}
+  .hint{font-size:17px;color:#71869a;margin:8px 0 4px}
+  .arrow{display:block;font-size:32px;line-height:1;color:#6c8da8;animation:bob 1.3s infinite;margin:4px auto 9px}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
-  .footer{font-size:16px;color:#a1848d;margin:25px 0 0}
+  .footer{font-size:16px;color:#8193a1;margin:25px 0 0}
   .hidden{display:none!important}
   .second{
     min-height:640px;display:flex;flex-direction:column;justify-content:center;align-items:center;
     direction:ltr;padding:20px 5px;
   }
   .book{font-size:76px;margin:10px 0 22px;filter:drop-shadow(0 8px 9px rgba(139,83,103,.12))}
-  .second h2{font:600 clamp(32px,7vw,47px)/1.25 "Playfair Display",Georgia,serif;color:#98516c;margin:0 0 22px}
-  .second p{font:clamp(21px,4.5vw,27px)/1.8 "Playfair Display",Georgia,serif;color:#765d67;max-width:470px;margin:0 auto}
-  .small-line{font:italic 15px Georgia,serif;color:#ad8995;margin-top:28px}
+  .second h2{font:600 clamp(32px,7vw,47px)/1.25 "Playfair Display",Georgia,serif;color:#405d78;margin:0 0 22px}
+  .second p{font:clamp(21px,4.5vw,27px)/1.8 "Playfair Display",Georgia,serif;color:#536777;max-width:470px;margin:0 auto}
+  .small-line{font:italic 15px Georgia,serif;color:#8296a6;margin-top:28px}
   .back{margin-top:35px;font-size:15px;padding:10px 22px}
   @media(max-width:480px){.page{min-height:0;padding-top:38px;padding-bottom:30px}.wish p{font-size:19px}.intro{font-size:19px}.page:before{inset:11px}.page:after{inset:17px}}
   @media(prefers-reduced-motion:reduce){.arrow{animation:none}.btn{transition:none}}
@@ -82,6 +88,8 @@
   <span class="corner tl">❧</span><span class="corner tr">❧</span>
   <span class="corner bl">✧</span><span class="corner br">✧</span>
   <section class="content" id="firstPage">
+    <p class="london-mark">THE LITTLE LONDON LETTER · EST. WITH CARE</p>
+    <div class="building-line" aria-hidden="true">⌂  ♜  ⌂</div>
     <p class="eyebrow">A LITTLE SURPRISE MADE JUST FOR YOU</p>
     <h1>عيد ميلاد سعيد</h1>
     <div class="cake" aria-hidden="true">🎂</div>
@@ -94,6 +102,7 @@
       <p>أتمنى لكِ عامًا رائعًا مليئًا بالأشياء التي تُسعد قلبكِ. ✨</p>
       <p class="sign">— من صديقكِ ♡</p>
     </article>
+    <p class="cafe-note">A quiet afternoon, a lovely book & a little birthday wish</p>
     <div class="hint">وهناك مفاجأة أخيرة بانتظاركِ...</div>
     <span class="arrow" aria-hidden="true">↓</span>
     <button class="btn" id="surpriseBtn" type="button">افتحي الهدية الثانية 🎁</button>
@@ -102,11 +111,12 @@
 
   <section class="content second hidden" id="secondPage" aria-live="polite">
     <p class="eyebrow">A LITTLE THOUGHT, JUST FOR YOU</p>
+    <p class="london-mark">A NOTE FROM A LITTLE OLD BOOKSHOP</p>
     <div class="book" aria-hidden="true">📖</div>
     <h2>A wish between the pages</h2>
     <p>I wish I could give you a book, if only distance didn't separate us.</p>
     <div class="ornament">❦</div>
-    <p class="small-line">Some gifts are words, sent across the miles.</p>
+    <p class="small-line">Imagine a cosy café, rain on the window, and a book chosen just for you.</p>
     <button class="btn back" id="backBtn" type="button">Back to your birthday page</button>
   </section>
 </main>
