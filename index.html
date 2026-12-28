@@ -1,138 +1,91 @@
-<!doctype html>
+from pathlib import Path
+html = r'''<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8edf0">
-<title>هدية صغيرة لكِ ♡</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عيد ميلاد سعيد ✦</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@500;600;700&display=swap');
-  :root{
-    --paper:#f7f8f6; --rose:#405d78; --rose2:#718da5; --ink:#465563;
-    --muted:#71808b; --line:#b7c8d5; --gold:#aa956e;
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0; min-height:100vh; padding:28px 15px 36px;
-    display:flex; justify-content:center; align-items:center;
-    color:var(--ink);
-    background:
-      radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.9),transparent 34%),
-      radial-gradient(ellipse at 90% 82%,rgba(185,205,220,.42),transparent 35%),
-      #dce7ee;
-    font-family:"Amiri", Georgia, serif;
-  }
-  .page{
-    position:relative; width:min(100%,680px); min-height:760px;
-    padding:42px clamp(22px,6vw,58px) 34px; overflow:hidden;
-    background:
-      linear-gradient(rgba(250,251,249,.96),rgba(244,248,250,.97)),
-      repeating-linear-gradient(45deg,transparent 0 8px,rgba(89,122,151,.035) 8px 9px);
-    border:1px solid rgba(170,149,110,.62);
-    border-radius:4px 4px 22px 22px;
-    box-shadow:0 22px 65px rgba(55,78,98,.16), inset 0 0 0 7px rgba(255,255,255,.72);
-    text-align:center;
-  }
-  .page:before,.page:after{content:"";position:absolute;pointer-events:none;inset:15px;border:1px solid rgba(170,149,110,.48);border-radius:3px 3px 18px 18px}
-  .page:after{inset:22px;border-color:rgba(64,93,120,.18)}
-  .corner{position:absolute;z-index:1;color:var(--gold);font-size:25px;opacity:.8}
-  .london-mark{font:italic 13px Georgia,serif;letter-spacing:2px;color:#71869a;direction:ltr;margin:0 0 22px}
-  .cafe-note{font:italic 15px Georgia,serif;color:#71869a;direction:ltr;margin:15px 0 0}
-  .building-line{font-size:24px;letter-spacing:5px;color:#9b835a;margin:0 0 13px}
-
-  .tl{top:25px;left:28px}.tr{top:25px;right:28px}.bl{bottom:24px;left:28px}.br{bottom:24px;right:28px}
-  .content{position:relative;z-index:2}
-  .eyebrow{font-family:Georgia,serif;letter-spacing:4px;font-size:11px;color:#a87988;margin:0 0 15px;direction:ltr}
-  h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(38px,8vw,58px);line-height:1.15;color:#405d78;margin:0 0 8px;direction:ltr}
-  .cake{font-size:43px;margin:2px 0 14px}
-  .intro{font-size:clamp(19px,3.6vw,23px);line-height:1.9;margin:0 auto 25px;max-width:520px;color:#806671}
-  .ornament{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin:22px auto}
-  .ornament:before,.ornament:after{content:"";height:1px;width:75px;background:linear-gradient(90deg,transparent,var(--gold))}
-  .ornament:after{transform:scaleX(-1)}
-  .wish{
-    text-align:right; margin:0 auto 28px; max-width:540px; padding:25px clamp(20px,5vw,38px);
-    border:1px solid var(--line); outline:1px solid rgba(223,185,197,.35); outline-offset:5px;
-    border-radius:5px 28px 5px 28px; background:rgba(231,239,245,.78);
-    box-shadow:0 9px 25px rgba(151,91,112,.06);
-  }
-  .wish h2{font-size:clamp(27px,5vw,35px);color:#405d78;text-align:center;margin:0 0 14px;font-weight:700}
-  .wish p{font-size:21px;line-height:1.9;margin:0 0 13px}
-  .wish .sign{color:#405d78;text-align:left;font-weight:bold;margin:14px 0 0}
-  .btn{
-    border:1px solid rgba(255,255,255,.8); cursor:pointer; border-radius:40px;
-    padding:14px 28px; color:white; font:700 17px "Amiri",serif;
-    background:linear-gradient(120deg,#7898b2,#496985); box-shadow:0 9px 22px rgba(73,105,133,.22);
-    transition:transform .2s,box-shadow .2s;
-  }
-  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(73,105,133,.3)}
-  .hint{font-size:17px;color:#71869a;margin:8px 0 4px}
-  .arrow{display:block;font-size:32px;line-height:1;color:#6c8da8;animation:bob 1.3s infinite;margin:4px auto 9px}
-  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
-  .footer{font-size:16px;color:#8193a1;margin:25px 0 0}
-  .hidden{display:none!important}
-  .second{
-    min-height:640px;display:flex;flex-direction:column;justify-content:center;align-items:center;
-    direction:ltr;padding:20px 5px;
-  }
-  .book{font-size:76px;margin:10px 0 22px;filter:drop-shadow(0 8px 9px rgba(139,83,103,.12))}
-  .second h2{font:600 clamp(32px,7vw,47px)/1.25 "Playfair Display",Georgia,serif;color:#405d78;margin:0 0 22px}
-  .second p{font:clamp(21px,4.5vw,27px)/1.8 "Playfair Display",Georgia,serif;color:#536777;max-width:470px;margin:0 auto}
-  .small-line{font:italic 15px Georgia,serif;color:#8296a6;margin-top:28px}
-  .back{margin-top:35px;font-size:15px;padding:10px 22px}
-  @media(max-width:480px){.page{min-height:0;padding-top:38px;padding-bottom:30px}.wish p{font-size:19px}.intro{font-size:19px}.page:before{inset:11px}.page:after{inset:17px}}
-  @media(prefers-reduced-motion:reduce){.arrow{animation:none}.btn{transition:none}}
-</style>
-</head>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+:root{--ice:#c9e5f5;--blue:#8dbbd8;--navy:#071321;--gold:#e8d5a5}
+*{box-sizing:border-box}body{margin:0;background:#06111f;color:#f5f1e9;font-family:Amiri,serif;overflow-x:hidden}
+.screen{min-height:100svh;position:relative;display:grid;place-items:center;padding:30px 18px;isolation:isolate;overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.skyline{position:absolute;bottom:0;left:0;width:100%;height:25%;z-index:-1;opacity:.8}
+.glow{position:absolute;width:70vw;height:70vw;max-width:700px;max-height:700px;border-radius:50%;background:radial-gradient(circle,#15375455,transparent 68%);top:4%;left:15%;z-index:-1}
+.panel{width:min(720px,94vw);text-align:center;padding:clamp(26px,6vw,58px) 22px;border:1px solid #b9d7e555;background:linear-gradient(145deg,#10283bba,#081725d9);backdrop-filter:blur(8px);box-shadow:0 20px 80px #0008;position:relative}
+.panel:before,.panel:after{content:"✧";position:absolute;color:var(--gold);font-size:24px}.panel:before{top:12px;right:17px}.panel:after{bottom:12px;left:17px}
+.eyebrow{font:500 13px 'Cormorant Garamond',serif;letter-spacing:5px;color:var(--ice);text-transform:uppercase}
+h1{font:600 clamp(42px,9vw,82px) 'Cormorant Garamond',serif;line-height:1.05;margin:16px 0;color:#f6f1e8}
+.arabic{font-size:clamp(20px,4vw,28px);line-height:1.9;color:#dceaf3;margin:12px auto 25px;max-width:540px}
+.rule{width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto}
+.gift{border:0;background:transparent;color:inherit;cursor:pointer;margin:10px auto 0;display:grid;justify-items:center;gap:8px;transition:transform .25s}
+.gift:hover{transform:translateY(-6px) scale(1.04)}
+.gift-icon{font-size:68px;filter:drop-shadow(0 0 18px #91c7ed88)}
+.gift-label{font-size:18px;color:var(--gold)}
+.hint{font-size:16px;color:#b8d3e4;margin-top:12px}
+.arrow{display:block;font-size:28px;color:var(--gold);animation:bob 1.2s infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+.hidden{display:none!important}
+.second{background:linear-gradient(180deg,#091827,#102c43 65%,#071321)}
+.second .panel{background:linear-gradient(145deg,#19374d,#0b1b2c);border-color:#d9e8f077}
+.big{font-size:clamp(38px,8vw,72px);color:#f6e9cc}
+.note{font-size:clamp(19px,3.5vw,25px);line-height:1.9;color:#e1edf4;max-width:560px;margin:18px auto}
+.open-btn{font:600 20px Amiri,serif;color:#081725;background:linear-gradient(120deg,#e7d8b5,#a8cde2);border:0;padding:12px 32px;cursor:pointer;margin-top:14px;box-shadow:0 8px 30px #0005}
+.third{background:radial-gradient(ellipse at top,#294b63,#0a1725 68%)}
+.ornament{font-size:32px;color:var(--gold);letter-spacing:8px}
+.cafe{font:500 clamp(35px,7vw,65px) 'Cormorant Garamond',serif;color:#f3e7d1;margin:12px}
+.final-text{font-size:23px;line-height:2;color:#e0edf5}
+.small{font:14px 'Cormorant Garamond',serif;letter-spacing:3px;color:#c1d8e7;margin-top:30px}
+@media(prefers-reduced-motion:reduce){.arrow{animation:none}}
+</style></head>
 <body>
-<main class="page">
-  <span class="corner tl">❧</span><span class="corner tr">❧</span>
-  <span class="corner bl">✧</span><span class="corner br">✧</span>
-  <section class="content" id="firstPage">
-    <p class="london-mark">THE LITTLE LONDON LETTER · EST. WITH CARE</p>
-    <div class="building-line" aria-hidden="true">⌂  ♜  ⌂</div>
-    <p class="eyebrow">A LITTLE SURPRISE MADE JUST FOR YOU</p>
-    <h1>عيد ميلاد سعيد</h1>
-    <div class="cake" aria-hidden="true">🎂</div>
-    <p class="intro">اليوم يومكِ، وأتمنى أن يكون مليئًا بالفرح والضحكات والمفاجآت الجميلة، وأن تجدي فيه لحظات صغيرة تبقى ذكرى لطيفة في قلبكِ.</p>
-    <div class="ornament">❦</div>
-    <article class="wish">
-      <h2>أمنية لكِ <span aria-hidden="true">🌷</span></h2>
-      <p>كل عام وأنتِ بخير. أتمنى أن تحمل لكِ سنتكِ الجديدة سعادةً ونجاحًا وصحةً وأيامًا أجمل مما تتمنين.</p>
-      <p>ابقَي كما أنتِ، بروحكِ اللطيفة وتفاصيلكِ الجميلة. استمتعي بيومكِ، واصنعي ذكريات تستحق أن تُحفظ.</p>
-      <p>أتمنى لكِ عامًا رائعًا مليئًا بالأشياء التي تُسعد قلبكِ. ✨</p>
-      <p class="sign">— من صديقكِ ♡</p>
-    </article>
-    <p class="cafe-note">A quiet afternoon, a lovely book & a little birthday wish</p>
-    <div class="hint">وهناك مفاجأة أخيرة بانتظاركِ...</div>
-    <span class="arrow" aria-hidden="true">↓</span>
-    <button class="btn" id="surpriseBtn" type="button">افتحي الهدية الثانية 🎁</button>
-    <p class="footer">صُنعت بعناية، خصيصًا ليومكِ ♡</p>
-  </section>
-
-  <section class="content second hidden" id="secondPage" aria-live="polite">
-    <p class="eyebrow">A LITTLE THOUGHT, JUST FOR YOU</p>
-    <p class="london-mark">A NOTE FROM A LITTLE OLD BOOKSHOP</p>
-    <div class="book" aria-hidden="true">📖</div>
-    <h2>A wish between the pages</h2>
-    <p>I wish I could give you a book, if only distance didn't separate us.</p>
-    <div class="ornament">❦</div>
-    <p class="small-line">Imagine a cosy café, rain on the window, and a book chosen just for you.</p>
-    <button class="btn back" id="backBtn" type="button">Back to your birthday page</button>
-  </section>
-</main>
+<section class="screen" id="first">
+<canvas id="sky"></canvas><div class="glow"></div>
+<svg class="skyline" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#426b87" stop-opacity=".4"/><stop offset="1" stop-color="#071321"/></linearGradient></defs>
+<path d="M0 160H1200V240H0Z" fill="url(#water)"/>
+<path d="M0 170 Q600 178 1200 170" stroke="#9cc6df" stroke-opacity=".35" fill="none"/>
+<g stroke="#7faac8" stroke-width="3" fill="none" opacity=".8"><path d="M0 90 Q300 225 600 90 Q900 225 1200 90"/><path d="M210 55V190M990 55V190M210 55L210 190M990 55L990 190"/><path d="M0 90H1200"/></g>
+<g stroke="#8dbbd8" stroke-width="1" opacity=".45"><path d="M210 60L160 170M210 60L260 170M990 60L940 170M990 60L1040 170"/></g>
+<path d="M0 198H1200" stroke="#d2dce4" stroke-opacity=".3"/>
+</svg>
+<div class="panel">
+<div class="eyebrow">A little night made for you</div>
+<h1>ليلةٌ تشبهكِ</h1>
+<div class="rule"></div>
+<p class="arabic">في هذا اليوم الجميل، أتمنى أن تكون أيامكِ القادمة مليئة بالفرح والطمأنينة، وأن تبقى ابتسامتكِ حاضرة دائمًا. جهّزت لكِ مفاجأة صغيرة…</p>
+<button class="gift" id="giftOne" aria-label="افتحي الهدية الأولى"><span class="gift-icon">🎁</span><span class="gift-label">افتحي الهدية الأولى</span></button>
+<span class="arrow">↓</span><div class="hint">اضغطي على الهدية لتبدأ المفاجأة</div>
+</div></section>
+<section class="screen second hidden" id="second">
+<canvas class="sky-canvas"></canvas><div class="glow"></div>
+<div class="panel">
+<div class="eyebrow">Tonight, all the stars celebrate you</div>
+<h1 class="big">Happy Birthday<br>to You</h1>
+<div class="rule"></div>
+<p class="note">أتمنى لكِ عامًا جديدًا مليئًا بالأشياء التي تحبينها، وبأحلامٍ تجد طريقها إليكِ، وبأيامٍ أجمل مما تتمنين.</p>
+<button class="open-btn" id="giftTwo">افتحي الهدية الثانية ✧</button>
+</div></section>
+<section class="screen third hidden" id="third">
+<div class="panel">
+<div class="ornament">✧ ❦ ✧</div>
+<div class="eyebrow">A little surprise, with warm wishes</div>
+<h2 class="cafe">A Beautiful Day Awaits</h2>
+<div class="rule"></div>
+<p class="final-text">إلى صاحبة الروح الجميلة،<br>أتمنى أن تجدي في كل زاوية من هذا العام سببًا جديدًا للسعادة، وأن تحمل لكِ الحياة لحظات هادئة ودافئة تشبه أجواء المقاهي القديمة وشوارع لندن المضيئة.<br><strong>كل عام وأنتِ بخير 🤍</strong></p>
+<div class="ornament">✧ ❦ ✧</div>
+<div class="small">MADE WITH WARM WISHES</div>
+</div></section>
 <script>
-  const firstPage = document.getElementById('firstPage');
-  const secondPage = document.getElementById('secondPage');
-  document.getElementById('surpriseBtn').addEventListener('click', () => {
-    firstPage.classList.add('hidden');
-    secondPage.classList.remove('hidden');
-    window.scrollTo({top:0,behavior:'smooth'});
-  });
-  document.getElementById('backBtn').addEventListener('click', () => {
-    secondPage.classList.add('hidden');
-    firstPage.classList.remove('hidden');
-    window.scrollTo({top:0,behavior:'smooth'});
-  });
-</script>
-</body>
-</html>
+const first=document.getElementById('first'), second=document.getElementById('second'), third=document.getElementById('third');
+document.getElementById('giftOne').addEventListener('click',()=>{first.classList.add('hidden');second.classList.remove('hidden');window.scrollTo(0,0);});
+document.getElementById('giftTwo').addEventListener('click',()=>{second.classList.add('hidden');third.classList.remove('hidden');window.scrollTo(0,0);});
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let W,H,particles=[];
+function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);W=innerWidth;H=innerHeight}
+addEventListener('resize',resize);resize();
+function burst(){let x=Math.random()*W,y=Math.random()*H*.53+30,hue=[195,205,42,350][Math.floor(Math.random()*4)];for(let i=0;i<65;i++){let a=Math.PI*2*i/65,s=Math.random()*2.7+1;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*25,max:90,hue,size:Math.random()*2+1})}}
+let tick=0;function animate(){ctx.clearRect(0,0,W,H);if(tick++%42===0)burst();particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.992;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue},75%,${70+Math.random()*15}%)`;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(animate)}animate();
+</script></body></html>'''
+path=Path('/mnt/data/birthday_surprise.html')
+path.write_text(html, encoding='utf-8')
+print(path.exists(), path.stat().st_size)
