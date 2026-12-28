@@ -508,16 +508,16 @@ function makeBouquetArt(ctx, w, h) {
   const baseY = h * .78;
 
   const glow = ctx.createRadialGradient(cx, h * .48, 10, cx, h * .48, w * .55);
-  glow.addColorStop(0, "rgba(172,91,83,.15)");
+  glow.addColorStop(0, "rgba(191,54,83,.22)");
   glow.addColorStop(1, "rgba(5,7,14,0)");
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, w, h);
 
   const palette = [
-    ["#f4b7a0", "#d96b78", "#ffd0c0"],
-    ["#d8c18e", "#f4e1c4", "#fff5e7"],
-    ["#bd3d67", "#7f183f", "#ec7891"],
-    ["#7e293b", "#501326", "#d35a68"]
+    ["#ff806b", "#d93659", "#ffb29b"],
+    ["#d9a52f", "#f2c45a", "#ffe7a0"],
+    ["#ed3e78", "#a5124c", "#ff79a0"],
+    ["#c52d50", "#74152f", "#f05b70"]
   ];
   const flowers = [
     [.50,.19,1.00,2], [.38,.25,.93,1], [.60,.28,.92,1],
@@ -552,7 +552,7 @@ function makeBouquetArt(ctx, w, h) {
       stemX, y + size * 1.25,
       x, y + size * .3
     );
-    ctx.strokeStyle = i % 3 === 0 ? "#536d3c" : "#405c35";
+    ctx.strokeStyle = i % 3 === 0 ? "#6f963d" : "#365f32";
     ctx.lineWidth = Math.max(2, w * .004);
     ctx.stroke();
   }
@@ -563,8 +563,8 @@ function makeBouquetArt(ctx, w, h) {
     ctx.rotate(angle);
     ctx.scale(scale, scale);
     const grad = ctx.createLinearGradient(-70, 0, 70, 0);
-    grad.addColorStop(0, "#263e2a");
-    grad.addColorStop(.5, "#66804a");
+    grad.addColorStop(0, "#193d27");
+    grad.addColorStop(.5, "#78a844");
     grad.addColorStop(1, "#263e2a");
     ctx.fillStyle = grad;
     ctx.beginPath();
@@ -572,7 +572,7 @@ function makeBouquetArt(ctx, w, h) {
     ctx.bezierCurveTo(35, -38, 100, -38, 142, 0);
     ctx.bezierCurveTo(90, 35, 35, 30, 0, 0);
     ctx.fill();
-    ctx.strokeStyle = "rgba(173,190,112,.55)";
+    ctx.strokeStyle = "rgba(190,224,119,.72)";
     ctx.lineWidth = 1.2;
     ctx.beginPath();
     ctx.moveTo(0, 0);
@@ -610,22 +610,22 @@ function makeBouquetArt(ctx, w, h) {
       ctx.bezierCurveTo(size*.42, -size*.82, size*.42, -size*.22, 0, 0);
       ctx.closePath();
       ctx.fill();
-      ctx.strokeStyle = "rgba(255,230,218,.25)";
+      ctx.strokeStyle = "rgba(255,238,224,.42)";
       ctx.lineWidth = Math.max(.7, size*.012);
       ctx.stroke();
       ctx.restore();
     }
     const heart = ctx.createRadialGradient(x-size*.08, y-size*.10, 1, x, y, size*.23);
-    heart.addColorStop(0, "#f9e3a7");
-    heart.addColorStop(.45, "#b88a4f");
-    heart.addColorStop(1, "#4d392a");
+    heart.addColorStop(0, "#fff0a8");
+    heart.addColorStop(.45, "#c78a32");
+    heart.addColorStop(1, "#71451f");
     ctx.fillStyle = heart;
     ctx.beginPath();
     ctx.arc(x, y, size*.17, 0, Math.PI*2);
     ctx.fill();
     for (let k = 0; k < 7; k++) {
       const a = k * Math.PI*2/7;
-      ctx.fillStyle = "#e5ce88";
+      ctx.fillStyle = "#ffe08a";
       ctx.beginPath();
       ctx.arc(x+Math.cos(a)*size*.22, y+Math.sin(a)*size*.22, size*.025, 0, Math.PI*2);
       ctx.fill();
@@ -636,7 +636,7 @@ function makeBouquetArt(ctx, w, h) {
   const knotY = baseY - h*.025;
   ctx.save();
   ctx.globalAlpha = .9;
-  ctx.fillStyle = "#c99d91";
+  ctx.fillStyle = "#b85f70";
   ctx.beginPath();
   ctx.moveTo(knotX, knotY);
   ctx.bezierCurveTo(knotX-w*.15, knotY-h*.04, knotX-w*.19, knotY+h*.05, knotX-w*.10, knotY+h*.07);
@@ -644,16 +644,16 @@ function makeBouquetArt(ctx, w, h) {
   ctx.bezierCurveTo(knotX+w*.12, knotY-h*.04, knotX+w*.20, knotY+h*.04, knotX+w*.12, knotY+h*.08);
   ctx.bezierCurveTo(knotX+w*.06, knotY+h*.05, knotX+w*.04, knotY, knotX, knotY);
   ctx.fill();
-  ctx.fillStyle = "#e1b9a7";
+  ctx.fillStyle = "#ef9a9b";
   ctx.beginPath();
   ctx.ellipse(knotX, knotY, w*.025, h*.014, -.1, 0, Math.PI*2);
   ctx.fill();
   ctx.restore();
 
   const tail = ctx.createLinearGradient(cx-w*.2, knotY, cx+w*.2, h*.95);
-  tail.addColorStop(0, "rgba(228,188,171,.75)");
-  tail.addColorStop(.5, "rgba(169,119,116,.48)");
-  tail.addColorStop(1, "rgba(225,184,165,.72)");
+  tail.addColorStop(0, "rgba(242,143,151,.88)");
+  tail.addColorStop(.5, "rgba(183,76,104,.72)");
+  tail.addColorStop(1, "rgba(255,177,157,.88)");
   ctx.strokeStyle = tail;
   ctx.lineWidth = w*.027;
   ctx.lineCap = "round";
@@ -667,7 +667,7 @@ function makeBouquetArt(ctx, w, h) {
   for (let i = 0; i < 150; i++) {
     const x = random(w*.12, w*.88);
     const y = random(h*.08, h*.80);
-    ctx.fillStyle = `rgba(255,218,177,${random(.12,.55)})`;
+    ctx.fillStyle = `rgba(255,207,132,${random(.18,.62)})`;
     ctx.beginPath();
     ctx.arc(x, y, random(.45,1.2), 0, Math.PI*2);
     ctx.fill();
