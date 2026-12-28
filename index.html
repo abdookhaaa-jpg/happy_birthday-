@@ -1,91 +1,121 @@
-from pathlib import Path
-html = r'''<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>عيد ميلاد سعيد ✦</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#02050a">
+<title>For Your Special Day</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
-:root{--ice:#c9e5f5;--blue:#8dbbd8;--navy:#071321;--gold:#e8d5a5}
-*{box-sizing:border-box}body{margin:0;background:#06111f;color:#f5f1e9;font-family:Amiri,serif;overflow-x:hidden}
-.screen{min-height:100svh;position:relative;display:grid;place-items:center;padding:30px 18px;isolation:isolate;overflow:hidden}
-#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.skyline{position:absolute;bottom:0;left:0;width:100%;height:25%;z-index:-1;opacity:.8}
-.glow{position:absolute;width:70vw;height:70vw;max-width:700px;max-height:700px;border-radius:50%;background:radial-gradient(circle,#15375455,transparent 68%);top:4%;left:15%;z-index:-1}
-.panel{width:min(720px,94vw);text-align:center;padding:clamp(26px,6vw,58px) 22px;border:1px solid #b9d7e555;background:linear-gradient(145deg,#10283bba,#081725d9);backdrop-filter:blur(8px);box-shadow:0 20px 80px #0008;position:relative}
-.panel:before,.panel:after{content:"✧";position:absolute;color:var(--gold);font-size:24px}.panel:before{top:12px;right:17px}.panel:after{bottom:12px;left:17px}
-.eyebrow{font:500 13px 'Cormorant Garamond',serif;letter-spacing:5px;color:var(--ice);text-transform:uppercase}
-h1{font:600 clamp(42px,9vw,82px) 'Cormorant Garamond',serif;line-height:1.05;margin:16px 0;color:#f6f1e8}
-.arabic{font-size:clamp(20px,4vw,28px);line-height:1.9;color:#dceaf3;margin:12px auto 25px;max-width:540px}
-.rule{width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto}
-.gift{border:0;background:transparent;color:inherit;cursor:pointer;margin:10px auto 0;display:grid;justify-items:center;gap:8px;transition:transform .25s}
-.gift:hover{transform:translateY(-6px) scale(1.04)}
-.gift-icon{font-size:68px;filter:drop-shadow(0 0 18px #91c7ed88)}
-.gift-label{font-size:18px;color:var(--gold)}
-.hint{font-size:16px;color:#b8d3e4;margin-top:12px}
-.arrow{display:block;font-size:28px;color:var(--gold);animation:bob 1.2s infinite}
-@keyframes bob{50%{transform:translateY(7px)}}
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap');
+:root{--gold:#f6e6bd;--ice:#c5e6fa;--night:#02050a}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#02050a;color:#f8f5ee}
+body{font-family:'Amiri',serif;overflow-x:hidden}
+.scene{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#101b29 0,#050a12 44%,#010307 100%)}
+#fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.sky-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 10%,#0008 80%);pointer-events:none}
+.bridge{position:absolute;left:0;right:0;bottom:20%;width:100%;height:25%;z-index:0;overflow:visible}
+.water{position:absolute;left:0;right:0;bottom:0;height:21%;z-index:0;background:linear-gradient(180deg,#081522aa,#01050b 75%);border-top:1px solid #b8d6e766}
+.water:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(178deg,transparent 0 5px,#b7d9ed16 6px,#fff1 7px,transparent 9px);opacity:.55}
+.water:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#dceeff20 48%,transparent);filter:blur(12px)}
+.content{position:relative;z-index:3;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:7vh 18px 27vh}
+.kicker{font:500 11px 'Cormorant Garamond',serif;letter-spacing:5px;color:#c8d8e6;text-transform:uppercase;text-shadow:0 0 15px #b8dfff}
+h1{font:500 clamp(38px,9vw,72px)/.98 'Cormorant Garamond',serif;letter-spacing:1px;color:#fff7e7;text-shadow:0 0 24px #ffe5b877,0 2px 25px #000;margin:17px 0 8px}
+.subtitle{font-size:clamp(18px,4.5vw,25px);color:#e8e4dc;line-height:1.8;max-width:540px;text-shadow:0 2px 12px #000}
+.gold-line{width:90px;height:1px;background:linear-gradient(90deg,transparent,#e9d6a2,transparent);margin:17px auto}
+.cta{appearance:none;border:1px solid #e9d7ad;background:linear-gradient(135deg,#f7e9c9,#c8a96f);color:#17130d;padding:12px 26px;font:700 18px Amiri,serif;letter-spacing:.3px;box-shadow:0 0 28px #eacb8055;cursor:pointer;transition:.25s}
+.cta:hover{transform:translateY(-3px);box-shadow:0 0 42px #eacb8099}
+.gift-icon{font-size:42px;display:block;margin-bottom:2px}
+.tap{font-size:15px;color:#d9d4c8;margin-top:10px}
+.codebar{position:absolute;z-index:2;bottom:0;left:0;right:0;height:18%;min-height:112px;max-height:170px;background:linear-gradient(180deg,#080b10f2,#030509);border-top:1px solid #6c8b9977;text-align:left;direction:ltr;font:11px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:#aab4c2;padding:7px 14px 5px;overflow:hidden;box-shadow:0 -10px 40px #0009}
+.codehead{display:flex;justify-content:space-between;border-bottom:1px solid #26303a;padding-bottom:5px;margin-bottom:6px;color:#d8e0e8;font-weight:bold}
+.codehead span:last-child{color:#7ed7ad;font-size:10px}
+.code-lines{opacity:.82;white-space:pre;line-height:1.45}
+.code-lines b{color:#8bd5c1;font-weight:500}.code-lines em{color:#e6c88c;font-style:normal}
+.scene2,.scene3{display:none;min-height:100svh;position:relative;overflow:hidden;isolation:isolate}
+.scene2{background:radial-gradient(ellipse at 50% 15%,#284d68 0,#112b40 42%,#071522 100%)}
+.scene2:before{content:"";position:absolute;inset:0;opacity:.24;background-image:radial-gradient(#e7f5ff 1px,transparent 1.5px);background-size:55px 55px}
+.scene2 .inner,.scene3 .inner{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:38px 22px}
+.frame{width:min(680px,94vw);padding:clamp(28px,7vw,62px) 20px;border:1px solid #d9e8f077;background:linear-gradient(145deg,#10283bd9,#071522eF);box-shadow:0 25px 90px #0008;position:relative}
+.frame:before,.frame:after{content:"✧";position:absolute;color:#ead7a9;font-size:22px}.frame:before{top:12px;right:17px}.frame:after{bottom:12px;left:17px}
+.big{font:500 clamp(46px,11vw,88px)/.9 'Cormorant Garamond',serif;letter-spacing:1px;color:#fff1d6;text-shadow:0 0 30px #f6d99b66;margin:25px 0}
+.message{font-size:clamp(19px,4vw,25px);line-height:2;color:#e5eef4;max-width:540px;margin:16px auto 26px}
+.scene3{background:linear-gradient(180deg,#b6d5e5 0,#789db6 43%,#1a3448 100%);color:#152536}
+.scene3:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#d8eaf0aa,#a6c7d7aa),repeating-linear-gradient(90deg,transparent 0 12%,#213e5222 12.2% 12.5%)}
+.city{position:absolute;bottom:0;left:0;right:0;height:40%;opacity:.72;background:linear-gradient(0deg,#0b1b2b 0 16%,transparent 16%),repeating-linear-gradient(90deg,#203e54 0 8%,transparent 8% 10%);clip-path:polygon(0 30%,5% 30%,5% 8%,13% 8%,13% 23%,19% 23%,19% 0,28% 0,28% 28%,35% 28%,35% 12%,43% 12%,43% 32%,50% 32%,50% 4%,59% 4%,59% 28%,68% 28%,68% 13%,78% 13%,78% 31%,87% 31%,87% 3%,96% 3%,96% 28%,100% 28%,100% 100%,0 100%)}
+.final-card{width:min(700px,94vw);padding:clamp(28px,7vw,60px) 22px;background:#edf4f1eF;border:1px solid #f9ffff;box-shadow:0 25px 90px #071b2b66;position:relative}
+.final-card:before{content:"";position:absolute;inset:9px;border:1px solid #8aa9b7;pointer-events:none}
+.final-card h2{font:600 clamp(35px,8vw,66px) 'Cormorant Garamond',serif;color:#18364b;margin:10px}
+.final-card p{font-size:clamp(19px,4vw,25px);line-height:2;color:#29495e;margin:18px auto;max-width:540px}
+.orn{font-size:27px;color:#a68a5b;letter-spacing:8px}
+.final-kicker{font:600 11px 'Cormorant Garamond',serif;letter-spacing:5px;color:#55758a}
 .hidden{display:none!important}
-.second{background:linear-gradient(180deg,#091827,#102c43 65%,#071321)}
-.second .panel{background:linear-gradient(145deg,#19374d,#0b1b2c);border-color:#d9e8f077}
-.big{font-size:clamp(38px,8vw,72px);color:#f6e9cc}
-.note{font-size:clamp(19px,3.5vw,25px);line-height:1.9;color:#e1edf4;max-width:560px;margin:18px auto}
-.open-btn{font:600 20px Amiri,serif;color:#081725;background:linear-gradient(120deg,#e7d8b5,#a8cde2);border:0;padding:12px 32px;cursor:pointer;margin-top:14px;box-shadow:0 8px 30px #0005}
-.third{background:radial-gradient(ellipse at top,#294b63,#0a1725 68%)}
-.ornament{font-size:32px;color:var(--gold);letter-spacing:8px}
-.cafe{font:500 clamp(35px,7vw,65px) 'Cormorant Garamond',serif;color:#f3e7d1;margin:12px}
-.final-text{font-size:23px;line-height:2;color:#e0edf5}
-.small{font:14px 'Cormorant Garamond',serif;letter-spacing:3px;color:#c1d8e7;margin-top:30px}
-@media(prefers-reduced-motion:reduce){.arrow{animation:none}}
-</style></head>
+@media(max-height:650px){.content{padding-top:4vh;padding-bottom:26vh}.subtitle{font-size:17px}h1{font-size:45px}.codebar{height:17%;min-height:90px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
 <body>
-<section class="screen" id="first">
-<canvas id="sky"></canvas><div class="glow"></div>
-<svg class="skyline" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
-<defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#426b87" stop-opacity=".4"/><stop offset="1" stop-color="#071321"/></linearGradient></defs>
-<path d="M0 160H1200V240H0Z" fill="url(#water)"/>
-<path d="M0 170 Q600 178 1200 170" stroke="#9cc6df" stroke-opacity=".35" fill="none"/>
-<g stroke="#7faac8" stroke-width="3" fill="none" opacity=".8"><path d="M0 90 Q300 225 600 90 Q900 225 1200 90"/><path d="M210 55V190M990 55V190M210 55L210 190M990 55L990 190"/><path d="M0 90H1200"/></g>
-<g stroke="#8dbbd8" stroke-width="1" opacity=".45"><path d="M210 60L160 170M210 60L260 170M990 60L940 170M990 60L1040 170"/></g>
-<path d="M0 198H1200" stroke="#d2dce4" stroke-opacity=".3"/>
+<section class="scene" id="one">
+<canvas id="fireworks"></canvas><div class="sky-glow"></div>
+<svg class="bridge" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="bridgeGlow" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d7eaff"/><stop offset="1" stop-color="#6595c0"/></linearGradient></defs>
+<g fill="none" stroke="url(#bridgeGlow)" stroke-width="2" opacity=".86">
+<path d="M0 235H1200" stroke-width="4"/><path d="M170 235V32M1030 235V32" stroke-width="3"/>
+<path d="M170 32L0 235M170 32L360 235M1030 32L840 235M1030 32L1200 235"/>
+<path d="M170 32L170 235M1030 32L1030 235" stroke-dasharray="3 5"/>
+<path d="M0 235L170 32L360 235M840 235L1030 32L1200 235" stroke-dasharray="4 4" opacity=".8"/>
+</g>
+<g fill="#dbeaff"><circle cx="170" cy="30" r="4"/><circle cx="1030" cy="30" r="4"/></g>
+<g fill="#f7e6bd" opacity=".85"><path d="M0 241H1200V245H0Z"/><path d="M0 225H1200V227H0Z"/></g>
+<g fill="#fff0c9"><circle cx="40" cy="232" r="2"/><circle cx="90" cy="232" r="1.7"/><circle cx="260" cy="232" r="2"/><circle cx="410" cy="232" r="1.5"/><circle cx="600" cy="232" r="2"/><circle cx="790" cy="232" r="1.5"/><circle cx="940" cy="232" r="2"/><circle cx="1120" cy="232" r="1.8"/></g>
 </svg>
-<div class="panel">
-<div class="eyebrow">A little night made for you</div>
-<h1>ليلةٌ تشبهكِ</h1>
-<div class="rule"></div>
-<p class="arabic">في هذا اليوم الجميل، أتمنى أن تكون أيامكِ القادمة مليئة بالفرح والطمأنينة، وأن تبقى ابتسامتكِ حاضرة دائمًا. جهّزت لكِ مفاجأة صغيرة…</p>
-<button class="gift" id="giftOne" aria-label="افتحي الهدية الأولى"><span class="gift-icon">🎁</span><span class="gift-label">افتحي الهدية الأولى</span></button>
-<span class="arrow">↓</span><div class="hint">اضغطي على الهدية لتبدأ المفاجأة</div>
-</div></section>
-<section class="screen second hidden" id="second">
-<canvas class="sky-canvas"></canvas><div class="glow"></div>
-<div class="panel">
-<div class="eyebrow">Tonight, all the stars celebrate you</div>
-<h1 class="big">Happy Birthday<br>to You</h1>
-<div class="rule"></div>
-<p class="note">أتمنى لكِ عامًا جديدًا مليئًا بالأشياء التي تحبينها، وبأحلامٍ تجد طريقها إليكِ، وبأيامٍ أجمل مما تتمنين.</p>
-<button class="open-btn" id="giftTwo">افتحي الهدية الثانية ✧</button>
-</div></section>
-<section class="screen third hidden" id="third">
-<div class="panel">
-<div class="ornament">✧ ❦ ✧</div>
-<div class="eyebrow">A little surprise, with warm wishes</div>
-<h2 class="cafe">A Beautiful Day Awaits</h2>
-<div class="rule"></div>
-<p class="final-text">إلى صاحبة الروح الجميلة،<br>أتمنى أن تجدي في كل زاوية من هذا العام سببًا جديدًا للسعادة، وأن تحمل لكِ الحياة لحظات هادئة ودافئة تشبه أجواء المقاهي القديمة وشوارع لندن المضيئة.<br><strong>كل عام وأنتِ بخير 🤍</strong></p>
-<div class="ornament">✧ ❦ ✧</div>
-<div class="small">MADE WITH WARM WISHES</div>
-</div></section>
+<div class="water"></div>
+<div class="content">
+<div class="kicker">A NIGHT WRITTEN IN LIGHT</div>
+<h1>ليلتكِ… تستحق السماء</h1>
+<div class="gold-line"></div>
+<p class="subtitle">في يومكِ، حتى السماء قررت أن تحتفل بكِ.<br>وهذه مجرد بداية المفاجأة…</p>
+<button class="cta" id="firstGift"><span class="gift-icon">✧ 🎁 ✧</span> افتحي الهدية الأولى</button>
+<div class="tap">اضغطي هنا لتبدأ الحكاية</div>
+</div>
+<div class="codebar">
+<div class="codehead"><span>episodes / fireworks.py &gt; golden_night()</span><span>● LIVE PARTICLES</span></div>
+<div class="code-lines"> <em>def</em> golden_night(sky, bridge, wishes):
+   stars = create_particles(count=<b>2400</b>, glow=<b>"gold"</b>)
+   fireworks = launch_sequence(sky, colors=[<em>"ivory"</em>, <em>"champagne"</em>])
+   reflections = mirror_on_water(bridge, shimmer=<b>True</b>)
+   <b>for</b> spark in fireworks: spark.fade_into_a_wish()
+   <em>return</em> a_night_she_will_remember</div>
+</div>
+</section>
+<section class="scene2" id="two"><div class="inner"><div class="frame">
+<div class="kicker">TONIGHT, THE STARS CELEBRATE YOU</div>
+<div class="big">Happy Birthday<br>to You</div>
+<div class="gold-line"></div>
+<p class="message">كل عام وأنتِ بخير. أتمنى أن يكون عامكِ الجديد مليئًا بالفرح، واللحظات التي تستحق أن تبقى في الذاكرة، والأمنيات التي تصبح حقيقة.</p>
+<button class="cta" id="secondGift">افتحي الهدية الثانية ✧</button>
+</div></div></section>
+<section class="scene3" id="three"><div class="city"></div><div class="inner"><div class="final-card">
+<div class="orn">✧ ❦ ✧</div><div class="final-kicker">A LITTLE WORLD, JUST FOR THIS DAY</div>
+<h2>A Beautiful Day</h2><div class="orn">— ❦ —</div>
+<p>إلى صاحبة الروح الجميلة،<br>أتمنى أن تحمل لكِ الأيام القادمة دفء المقاهي البريطانية القديمة، وجمال الشوارع المزينة، وهدوء اللحظات التي لا نريد لها أن تنتهي.<br><strong>كل عام وأنتِ بخير 🤍</strong></p>
+<div class="orn">✧ ❦ ✧</div>
+</div></div></section>
 <script>
-const first=document.getElementById('first'), second=document.getElementById('second'), third=document.getElementById('third');
-document.getElementById('giftOne').addEventListener('click',()=>{first.classList.add('hidden');second.classList.remove('hidden');window.scrollTo(0,0);});
-document.getElementById('giftTwo').addEventListener('click',()=>{second.classList.add('hidden');third.classList.remove('hidden');window.scrollTo(0,0);});
-const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let W,H,particles=[];
-function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);W=innerWidth;H=innerHeight}
+(()=>{
+const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
+let w=0,h=0,dpr=1,particles=[],rockets=[],lastLaunch=0,frame=0;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
 addEventListener('resize',resize);resize();
-function burst(){let x=Math.random()*W,y=Math.random()*H*.53+30,hue=[195,205,42,350][Math.floor(Math.random()*4)];for(let i=0;i<65;i++){let a=Math.PI*2*i/65,s=Math.random()*2.7+1;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*25,max:90,hue,size:Math.random()*2+1})}}
-let tick=0;function animate(){ctx.clearRect(0,0,W,H);if(tick++%42===0)burst();particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.992;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue},75%,${70+Math.random()*15}%)`;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(animate)}animate();
-</script></body></html>'''
-path=Path('/mnt/data/birthday_surprise.html')
-path.write_text(html, encoding='utf-8')
-print(path.exists(), path.stat().st_size)
+const palette=['#fff8e8','#f8e8c5','#e7d4a4','#dceeff','#b8d9ef'];
+function launch(){rockets.push({x:w*(.18+Math.random()*.64),y:h*.79,vx:(Math.random()-.5)*1.1,vy:-(7+Math.random()*3),target:h*(.14+Math.random()*.23),color:palette[Math.floor(Math.random()*palette.length)]})}
+function explode(x,y,color,amount=180){for(let i=0;i<amount;i++){let a=Math.random()*Math.PI*2,s=Math.pow(Math.random(),.45)*(2.2+Math.random()*4.7);particles.push({x,y,px:x,py:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*65,max:130,alpha:.7+Math.random()*.3,color,size:.55+Math.random()*1.5,twinkle:Math.random()})}}
+function draw(){ctx.clearRect(0,0,w,h);frame++;
+if(frame-lastLaunch>52){launch();lastLaunch=frame}
+for(let i=rockets.length-1;i>=0;i--){let r=rockets[i];r.x+=r.vx;r.y+=r.vy;r.vy+=.045;ctx.fillStyle='#fff5dc';ctx.shadowBlur=12;ctx.shadowColor=r.color;ctx.beginPath();ctx.arc(r.x,r.y,2,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;if(r.y<=r.target||r.vy>=-1){explode(r.x,r.y,r.color,145+Math.floor(Math.random()*100));rockets.splice(i,1)}}
+for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vx*=.986;p.vy=p.vy*.986+.025;p.life--;let fade=Math.min(1,p.life/24)*p.alpha;ctx.globalAlpha=fade;ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.shadowBlur=5;ctx.shadowColor=p.color;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();if(p.twinkle>.8&&p.life%8===0){ctx.fillStyle='#fff';ctx.fillRect(p.x,p.y,1.5,1.5)}if(p.life<=0)particles.splice(i,1)}
+ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(draw)}
+for(let i=0;i<3;i++)setTimeout(launch,i*700);draw();
+document.getElementById('firstGift').onclick=()=>{document.getElementById('one').style.display='none';document.getElementById('two').style.display='block';window.scrollTo(0,0)};
+document.getElementById('secondGift').onclick=()=>{document.getElementById('two').style.display='none';document.getElementById('three').style.display='block';window.scrollTo(0,0)};
+})();
+</script>
+</body></html>
